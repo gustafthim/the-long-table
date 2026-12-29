@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Long Table</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sanctum">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #131c2e; }
+  
+  #app { position: fixed; inset: 0; }
+  #cv { position: absolute; inset: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; background: #0c1220; }
+  #hud { position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 54px; }
+  #panel { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 2; margin: 0 auto; }
+  #sign { position: absolute; z-index: 1; transition: opacity .2s; }
+  #sign.faint { opacity: .3; pointer-events: none; }   
+  #dpad { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 44px); gap: 6px; touch-action: none; user-select: none; }
+  #dpad button { margin: 0; padding: 0; cursor: pointer; background: #2c3444; border: 0; border-radius: 0; color: #fff;
+    
+    box-shadow: 0 -3px 0 #0c1220, 0 3px 0 #0c1220, -3px 0 0 #0c1220, 3px 0 0 #0c1220, inset 3px 3px 0 #4c5870, inset -3px -3px 0 #181c28; }
+  #dpad button:active { background: #3a4458; box-shadow: 0 -3px 0 #0c1220, 0 3px 0 #0c1220, -3px 0 0 #0c1220, 3px 0 0 #0c1220, inset 3px 3px 0 #181c28, inset -3px -3px 0 #4c5870; }
+  #dpad svg { display: block; margin: auto; width: 21px; height: 21px; shape-rendering: crispEdges; fill: #fff; }
+  #dpad .up { grid-column: 2; grid-row: 1; } #dpad .left { grid-column: 1; grid-row: 2; }
+  #dpad .down { grid-column: 2; grid-row: 2; } #dpad .right { grid-column: 3; grid-row: 2; }
+  #dpad .left svg { transform: rotate(-90deg); } #dpad .down svg { transform: rotate(180deg); } #dpad .right svg { transform: rotate(90deg); }
+  
+  #dpad.wheel { left: 12px; justify-content: space-between; grid-template-columns: 84px 48px 84px; grid-template-rows: 64px; }
+  #dpad.wheel .up { display: none; } #dpad.wheel .left, #dpad.wheel .down, #dpad.wheel .right { grid-row: 1; }
+  .hidden { display: none !important; }
+  
+  #land { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .deep #cv { background: none; }
+  .scene #hud, .scene #sign, .scene #panel, .scene #dpad { visibility: hidden; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud"></div>
+  <canvas id="cv" width="480" height="416"></canvas>
+  <div id="sign" class="hidden"></div>
+  <div id="panel"></div>
+  <div id="dpad" class="hidden">
+    <button class="up" data-d="0,-1" aria-label="up"><svg viewBox="0 0 7 7"><path d="M3 1h1v1h1v1h1v1h1v1H0V4h1V3h1V2h1z"/></svg></button>
+    <button class="left" data-d="-1,0" aria-label="left"><svg viewBox="0 0 7 7"><path d="M3 1h1v1h1v1h1v1h1v1H0V4h1V3h1V2h1z"/></svg></button>
+    <button class="down" data-d="0,1" aria-label="down"><svg viewBox="0 0 7 7"><path d="M3 1h1v1h1v1h1v1h1v1H0V4h1V3h1V2h1z"/></svg></button>
+    <button class="right" data-d="1,0" aria-label="right"><svg viewBox="0 0 7 7"><path d="M3 1h1v1h1v1h1v1h1v1H0V4h1V3h1V2h1z"/></svg></button>
+  </div>
+</div>
+<script src="game-44c38b304d.js"></script>
+<style>
+  #start { position: fixed; inset: 0; z-index: 50; overflow: auto; background: #2c1c28 radial-gradient(circle at 50% 0, #3c6858 0, #24443c 38%, #1a1028 100%); color: #ffe9c8; font: 17px/1.45 "Trebuchet MS", system-ui, sans-serif; }
+  #start[hidden] { display: none; } #start main { max-width: 860px; margin: 0 auto; padding: 32px 20px 48px; } #start h1 { margin: 0 0 6px; font-size: 40px; color: #f0c040; } #start h2 { margin: 0 0 8px; font-size: 15px; color: #d8c0a0; font-weight: 600; }
+  #start p { max-width: 620px; margin: 0 0 14px; } #start button { font: inherit; color: #ffe9c8; background: #5c3428; border: 2px solid #1a1028; border-bottom-width: 5px; border-radius: 6px; padding: 9px 16px; cursor: pointer; } #start button:hover, #start button:focus-visible { background: #8c5030; outline: 2px solid #f0c040; }
+  #start .go { background: #f0c040; color: #2c1c28; font-weight: 700; } #start .go:hover, #start .go:focus-visible { background: #ffd868; outline-color: #fff; } #start .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0; } #start input { font: inherit; width: 150px; padding: 8px 10px; border: 2px solid #1a1028; border-radius: 6px; background: #ffe9c8; color: #2c1c28; }
+  #start .towns { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 18px; } #start section { background: rgba(26, 16, 40, .5); border-radius: 8px; padding: 12px 14px; } #start section button { display: block; width: 100%; margin-top: 8px; text-align: left; } #said { color: #f0c040; font-size: 21px; min-height: 0; }
+</style>
+<div id="start"><main>
+  <h1>The Long Table</h1>
+  <p id="said" role="status"></p>
+  <p>Eight players, and the last one left wins. Buy monsters, put them in your row, and they fight on their own. Three of the same become a golden one, and monsters of the same type help each other. Point at anything to read about it.</p>
+  <div class="row"><button class="go" id="on" hidden></button><button id="learn">Learn to play</button><button id="deep3">Play in 3D at Jackpot's Casino</button><button id="any">Play in any city</button><label>Your name <input id="who" maxlength="10" autocomplete="off"></label><button id="music"></button><button id="sound"></button><button id="motion"></button><button id="try">Test table: any card you like</button></div>
+  <p>Or choose a city. Each region has its own monsters. Jackpot is the only one in 3D so far, and V at the table turns that on and off.</p>
+  <div class="towns" id="towns"></div>
+</main></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), KEY = 'the-long-table', D = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })(), keep = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {  } };
+  const name = id => CITIES.SPECS[id].name, FULL = {};
+  const show = said => { const new1 = !LONGTABLE.learned().round && !D.match; $('learn').className = new1 ? 'go' : ''; $('deep3').className = new1 ? '' : 'go'; $('start').hidden = false; $('said').textContent = said || ''; $('on').hidden = !D.match; if (D.match) $('on').textContent = 'Go on in ' + name(D.city) + ', round ' + D.match.round; $('music').textContent = 'Music: ' + (D.music === false ? 'off' : 'on'); $('motion').textContent = 'Animations: ' + (LONGTABLE.still() ? 'off' : 'on'); $('sound').textContent = 'Sound: ' + (D.sound === false ? 'off' : 'on'); };
+  const hear = () => { LONGTABLE.motion = D.motion; TABLE.opt.music = D.music === false ? 0 : FULL.music; TABLE.opt.sound = D.sound === false ? 0 : FULL.sound; TABLE.opt.fast = false; };
+  async function play(city, old) {
+    if (city !== 'jackpot' || old) TABLE.opt.table3d = D.flat !== true; $('start').hidden = true; if (document.activeElement) document.activeElement.blur(); STORY.data.name = ($('who').value || '').trim().slice(0, 10) || 'You'; D.name = $('who').value.trim(); D.city = city; hear(); let end = null;
+    try { end = await TABLE.table(city, old, m => { D.match = m; keep(); }); } catch (e) { console.error(e); delete D.match; keep(); return show('Something went wrong, so that match is over. You can start a new one.'); }
+    D.flat = !TABLE.opt.table3d; if (end) delete D.match; keep(); show(!end ? 'Your match is saved.' : end.place === 1 ? 'You WON the whole table!' : 'You came in at number ' + end.place + ' of eight.');
+  }
+  async function learn() {
+    $('start').hidden = true; if (document.activeElement) document.activeElement.blur(); hear();
+    try { await TABLE.lessons(D.city || 'hanamori'); } catch (e) { console.error(e); }
+    show(LONGTABLE.learned().round ? 'Now you know how it works. Choose a city!' : '');
+  }
+  const begin = () => {
+    Object.assign(FULL, { music: TABLE.opt.music, sound: TABLE.opt.sound }); const by = {}; Object.keys(LONGTABLE.PLACES).forEach(c => (by[CITIES.SPECS[c].region] = by[CITIES.SPECS[c].region] || []).push(c));
+    G.REGIONS.filter(r => by[r.id]).forEach(r => { const s = document.createElement('section'), h = document.createElement('h2'); h.textContent = r.name; s.append(h); by[r.id].forEach(c => { const b = document.createElement('button'); b.textContent = name(c); b.dataset.city = c; b.onclick = () => play(c); s.append(b); }); $('towns').append(s); });
+    $('who').value = D.name || ''; $('any').onclick = () => { const l = Object.keys(LONGTABLE.PLACES); play(l[Math.floor(Math.random() * l.length)]); }; $('on').onclick = () => play(D.city, D.match); $('learn').onclick = learn; $('deep3').onclick = () => { TABLE.opt.table3d = true; play('jackpot'); }; $('try').onclick = () => { location.search = '?table=jackpot'; };
+    $('music').onclick = () => { D.music = D.music === false; keep(); hear(); show(); }; $('motion').onclick = () => { D.motion = LONGTABLE.still(); keep(); hear(); show(); }; $('sound').onclick = () => { D.sound = D.sound === false; keep(); hear(); show(); }; hear(); show();
+    if (location.hash === '#learn') learn();   // a link straight to the lessons
+  };
+  if (/[?&]table\b/.test(location.search)) { $('start').hidden = true; return; }   // straight to the test table
+  if (window.TABLEREADY) begin(); else addEventListener('table-ready', begin);
+  $('start').addEventListener('keydown', e => e.stopPropagation());
+})();
+</script>
+</body>
+</html>
